@@ -1,0 +1,20 @@
+{
+  "site": "donut-brothers",
+  "built": "2026-12-01",
+  "claims": [
+    {"fact": "Business name: Donut Brothers, 1098 University Ave, Dubuque, IA 52001", "source": "Google Maps place card pid ChIJXeEAFQAt44cRuOTaA9jhReU (exact-name match, 2026-12-01) + biztimes.biz 2026-12-01 + own FB Page intro"},
+    {"fact": "Co-owners Anthony Kenyon and Eric Kenyon (brothers) with Danny Lambert; all three are from Dubuque", "source": "biztimes.biz 'Biz Buzz: Dubuque doughnut shop opens with huge success' (Thomas Gleason) 2026-12-01 https://biztimes.biz/biz-buzz-dubuque-doughnut-shop-opens-with-huge-success/"},
+    {"fact": "Opened November 2026; huge demand in first weeks; sold out before 9 a.m. every day of the first week and a half (quote: 'We didn't expect to sell out at 8:15 (a.m.)')", "source": "biztimes.biz 2026-12-01 (quotes + facts); photo caption dated Wednesday Nov 25 2026 = earliest verified operating day"},
+    {"fact": "Owners working to stay open until noon; increased staffing to 7 employees; production ~2,000 doughnuts/day; plan to raise production 50% possibly as early as next week", "source": "biztimes.biz 2026-12-01"},
+    {"fact": "Hours: 6 a.m. to noon, or until doughnuts sell out, Wednesday through Sunday", "source": "biztimes.biz 2026-12-01 (explicit hours line)"},
+    {"fact": "Menu classes: cake doughnuts, old-fashioned, long johns, fritters, twists, Bismarks; all made fresh every day in the shop's own kitchen; rotating experiments with new doughnuts, toppings, improving fillings ('We keep experimenting with new doughnuts and toppings and improving fillings')", "source": "biztimes.biz 2026-12-01"},
+    {"fact": "Drinks: black coffee from Paradigm Coffee Co., milk, juices and energy drinks", "source": "biztimes.biz 2026-12-01"},
+    {"fact": "Counter for ordering and paying; seating room inside; LED 'closed' signs being added; shop finished for the most part aside from decor updates", "source": "biztimes.biz 2026-12-01 (Kenyon description)"},
+    {"fact": "Opened because of the gap left by the Donut Boy's 2023 closure (lack of doughnut shops in the community)", "source": "biztimes.biz 2026-12-01 + telegraphherald.com tri-state article_e0344508-01d7-45d4-a184-8d33ed3efa71 (linked opening story)"},
+    {"fact": "Phone (563) 239-9229", "source": "GBP/FB intro + maps.roadtrippers.com/us/dubuque-ia/food-drink/donut-brothers-dubuque card (phone match), read 2026-12-01"},
+    {"fact": "Geo 42.499004,-90.681722 at 1098 University Ave", "source": "Nominatim/OSM geocode 2026-12-01 (matches roadtrippers card 42.498934,-90.681684 within building precision)"},
+    {"fact": "Facebook Page: facebook.com/people/Donut-Brothers/61596597748667 (3.2K followers, 100% recommend/6 reviews at scan); press directs customers to Facebook for more information", "source": "FB Page (logged-out render 2026-12-01) + biztimes.biz 2026-12-01 'visit the shop's Facebook'"},
+    {"fact": "Email contact@donutbrothersdbq.com self-published on the shop's own FB Page intro block (name/address/phone/recommendations agree)", "source": "https://www.facebook.com/profile.php?id=61596597748667 logged-out 2026-12-01"},
+    {"fact": "No live own-brand website: donutbrothers.com = hugedomains sale lander (302, namebrightdns, Wayback broker captures since 2011); donutbros.com = 114B GoDaddy for-sale lander; donut-brothers.com registered-noNS (RDAP 200, no A/NS, no captures); donutbrothersdbq.com = owner-held Squarespace-NS domain serving a 3006-byte 'Coming Soon' template (title 'Coming Soon', no NAP/menu) = pre-launch placeholder, re-curl-confirmed 2026-12-01 dispatch; GBP website field empty; brand SERP shows directories/press only", "source": "RDAP Verisign sweep + dig NS/A + HTTP curls (Chrome UA) + Wayback CDX 2026-12-01 dispatch re-verify; GBP embed pid 2026-12-01; brand SERP 2026-12-01"}
+  ]
+}

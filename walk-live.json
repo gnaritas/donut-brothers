@@ -1,0 +1,124 @@
+{
+  "walk": {
+    "/": {
+      "code": 0,
+      "title": "Donut Brothers \u2014 Fresh Doughnuts, Dubuque IA",
+      "bytes": 10462
+    },
+    "/menu": {
+      "code": 0,
+      "title": "Doughnuts &amp; Coffee \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 9911
+    },
+    "/classic-donuts": {
+      "code": 0,
+      "title": "Cake Doughnuts &amp; Old-Fashioned \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 7341
+    },
+    "/fritters-bismarks": {
+      "code": 0,
+      "title": "Fritters &amp; Bismarks \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 6872
+    },
+    "/the-story": {
+      "code": 0,
+      "title": "Our Story \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 6326
+    },
+    "/contact": {
+      "code": 0,
+      "title": "Contact &amp; Directions \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 5939
+    },
+    "/privacy": {
+      "code": 0,
+      "title": "Privacy \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 4701
+    },
+    "/thanks": {
+      "code": 0,
+      "title": "Thanks \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 3284
+    },
+    "/404": {
+      "code": 4,
+      "title": "Page Not Found \u2014 Donut Brothers, Dubuque IA",
+      "bytes": 3279
+    },
+    "/style.css": {
+      "code": 0
+    },
+    "/favicon.svg": {
+      "code": 0
+    },
+    "/pixel.gif": {
+      "code": 0
+    },
+    "/sitemap.xml": {
+      "code": 0
+    },
+    "/robots.txt": {
+      "code": 0
+    },
+    "/og.png": {
+      "code": 0
+    },
+    "/healthz": {
+      "code": 0
+    },
+    "IMS /": {
+      "code": 0
+    },
+    "IMS /style.css": {
+      "code": 0
+    },
+    "sha_match": {
+      "/": [
+        "add0d89159584fb5",
+        "add0d89159584fb5",
+        true
+      ],
+      "/menu": [
+        "899f93b239f240c1",
+        "899f93b239f240c1",
+        true
+      ],
+      "/contact": [
+        "a7229fd932f8b53d",
+        "a7229fd932f8b53d",
+        true
+      ],
+      "/style.css": [
+        "4a4fb150abacaa38",
+        "4a4fb150abacaa38",
+        true
+      ],
+      "/og.png": [
+        "9c70c001529deea9",
+        "9c70c001529deea9",
+        true
+      ]
+    }
+  },
+  "bad": [
+    "/:code200",
+    "/menu:code200",
+    "/classic-donuts:code200",
+    "/fritters-bismarks:code200",
+    "/the-story:code200",
+    "/contact:code200",
+    "/privacy:code200",
+    "/thanks:code200",
+    "/404:code200",
+    "/style.css code 0",
+    "/favicon.svg code 0",
+    "/pixel.gif code 0",
+    "/sitemap.xml code 0",
+    "/robots.txt code 0",
+    "/og.png code 0",
+    "/healthz code 0",
+    "/open 0",
+    "IMS / code 0",
+    "IMS /style.css code 0"
+  ]
+}

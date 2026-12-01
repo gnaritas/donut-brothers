@@ -1,0 +1,8 @@
+{
+ "ts": "2026-12-01-resign",
+ "model": "google/gemini-3.7-flash",
+ "results": {
+  "desktop_sheet": "PAGE: index -> CLEAN\nPAGE: menu -> CLEAN\nPAGE: classic donuts -> CLEAN\nPAGE: fritters bismarks -> CLEAN\nPAGE: the story -> CLEAN\nPAGE: contact -> CLEAN\nPAGE: privacy -> CLEAN\nPAGE: notfound -> CLEAN\nPAGE: thanks -> CLEAN\n\nVERDICT: CLEAN",
+  "mobile_sheet": "PAGE: index -> CLEAN\nPAGE: menu -> CLEAN\nPAGE: classic donuts -> CLEAN\nPAGE: fritters bismarks -> CLEAN\nPAGE: the story -> CLEAN\nPAGE: contact -> CLEAN\nPAGE: privacy -> CLEAN\nPAGE: notfound -> CLEAN\nPAGE: thanks -> CLEAN\n\nVERDICT: CLEAN"
+ }
+}
