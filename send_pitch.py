@@ -13,7 +13,7 @@ shop's own FB Page intro (case-insensitive regex, uncapped read); anonymous
 FB non-render is a note, not an abort — provenance curl-verified logged-out
 2026-12-01, re-verified this run via m.facebook + meta tags.
 """
-import json, subprocess, sys, time, re, imaplib, ssl, socket, datetime
+import json, subprocess, sys, time, re, imaplib, ssl, socket, sqlite3, datetime
 import email, email.header, email.utils
 from datetime import timezone
 from zoneinfo import ZoneInfo
@@ -204,12 +204,12 @@ if MSG_ID is None:
 time.sleep(10)
 _conf = {}
 try:
-    _envt = open("/Users/rleon/.hermes/.env").read()
-    for _l in _envt.splitlines():
+    for _l in open("/Users/rleon/.hermes/config/jarvis-email.conf"):
         _l = _l.strip()
-        if _l.startswith("EMAIL_") or _l.startswith("IMAP_"):
-            _k, _, _v = _l.partition("=")
-            _conf[_k.strip()] = _v.strip().strip('"').strip("'")
+        if "=" in _l:
+            _k, _, _v = _l.partition("="); _conf[_k.strip()] = _v.strip().strip('"').strip("'")
+        elif ":" in _l:
+            _k, _, _v = _l.partition(":"); _conf[_k.strip()] = _v.strip()
 except Exception as e:
     print("conf read failed:", e)
 def _c(*keys):
@@ -217,9 +217,9 @@ def _c(*keys):
         v = _conf.get(k)
         if v: return v
     return None
-HOST = _c("EMAIL_IMAP_HOST", "IMAP_HOST", "EMAIL_HOST", "IMAP_SERVER") or "imap.gmail.com"
-USER = _c("EMAIL_ADDRESS", "EMAIL_USER", "IMAP_USER", "EMAIL_USERNAME")
-PW = _c("EMAIL_APP_PASSWORD", "IMAP_PASSWORD", "EMAIL_PASSWORD", "EMAIL_APP_PASS")
+HOST = _c("IMAP_SERVER", "EMAIL_IMAP_HOST", "IMAP_HOST") or "imap.gmail.com"
+USER = _c("EMAIL", "EMAIL_ADDRESS", "IMAP_USER")
+PW = _c("APP_PASSWORD", "EMAIL_APP_PASSWORD", "IMAP_PASSWORD")
 found = None
 if not (USER and PW):
     print("readback degraded (non-fatal): no IMAP creds in env")
