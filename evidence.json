@@ -2,19 +2,65 @@
  "task": "t_269e875e",
  "slug": "donut-brothers",
  "date": "2026-12-01",
- "worker": "websites desk — run 433 (build+deploy+envelope stage, timed_out at 7200s cap mid build_pages.py edit); run 442 (resume: re-verify, sweep sign-off, repo+lane.db bookkeeping, pitch)",
+ "worker": "websites desk \u2014 run 433 (build+deploy+envelope stage, timed_out at 7200s cap mid build_pages.py edit); run 442 (resume: re-verify, sweep sign-off, repo+lane.db bookkeeping, pitch)",
  "stages": [
-  {"stage": "qualification", "result": "GBP card pid ChIJXeEAFQAt44cRuOTaA9jhReU website field EMPTY; brand SERP directories/press only; donutbrothers.com hugedomains sale lander (RDAP 200, namebrightdns, CDX broker captures since 2011); donutbros.com GoDaddy 114B for-sale lander; own domain donutbrothersdbq.com Squarespace NS + smtp.google.com MX serves 3006B 'Coming Soon' single-pager (no NAP/menu) = owner pre-launch placeholder -> no-site stands; re-confirmed at resume 12-01 (resume capture own-domain-comingsoon-resume.html, 0 'dubuque'/'donut brothers' tokens in body).", "ts": "2026-12-01T06:5x-08:00 scan + 10:4x resume"},
-  {"stage": "owner-email", "result": "contact@donutbrothersdbq.com self-published on shop's OWN FB Page intro block (name/address/phone/recommendations all agree with GBP+press); provenance https://www.facebook.com/profile.php?id=61596597748667 logged-out 2026-12-01. Registry dedup both sides: 0 rows.", "ts": "2026-12-01"},
-  {"stage": "facts-grounding", "result": "14 claims grounded in grounding.json (biztimes.biz 2026-12-01 press text + GBP + FB + OSM geo); check_facts.py PASS: 12 files scanned, grounded email + 1 published phone only, markup clean. Press article re-extracted at resume; copy carries only grounded facts (menu classes named in press, no prices; hours exact press line '6 a.m. to noon or until sold out, Wed-Sun').", "ts": "2026-12-01T07:2x / resume"},
-  {"stage": "build", "result": "9 template-v2 pages via build_pages.py (index/menu/classic-donuts/fritters-bismarks/the-story/contact/privacy/404/thanks + style.css/og.png 1200px/favicon/pixel/sitemap/robots); shop-identity-only copy; noindex every page.", "ts": "run 433 07:1x-07:5x; generator amendment 09:01, regenerated 09:02"},
-  {"stage": "deploy", "result": "Co-hosted in honeyspell-cafe shell project 5be9a2cb (account project cap); service 3d193454-22ac-42e6-9787-db8ca6cc6008; domain 59773e0e -> donut-brothers-demo.up.railway.app; final SUCCESS deployment d8860062 2026-12-01T17:02:01Z carries current disk state byte-for-byte.", "ts": "2026-12-01T07:3x-09:02"},
-  {"stage": "resume-reverify", "result": "live==local: curl+diff ALL pages+assets vs disk -> byte-identical (index/menu/story/privacy/contact/thanks/404/classic/fritters + style.css/sitemap/robots/favicon) against deployment d8860062; _verify.py PASS fail=[] warn=[] 9 pages; healthz 200; X-Robots-Tag noindex header on /; /open?t=donut-brothers-t1 -> 200 image/gif 43B.", "cmd": "python3 /Users/rleon/sites/_verify.py public https://donut-brothers-demo.up.railway.app", "ts": "2026-12-01T10:1x-10:3x"},
-  {"stage": "render-sweep", "result": "render_sweep.py 9 routes x 1280/390 = 18 shots: RESULT PASS, overflow_px 0 everywhere, iframes 1 on map pages, console clean (404 route's own status line only). Vision sign-off: local vision router timed out (engines live) -> sanctioned OpenRouter fallback; gemini-2.5-flash retired (404) -> google/gemini-3.7-flash on both contact sheets: 9/9 desktop CLEAN + 9/9 mobile CLEAN, VERDICT: CLEAN x2 (shots/donut-brothers/06-resign/vision-results.json).", "ts": "2026-12-01T10:1x-10:5x"},
-  {"stage": "form-relay", "result": "POST /contact -> 303 Location /thanks; railway logs: CONTACT {\"ok\":1,\"mail_status\":\"queued\"} 18:42:51Z — Brevo v3 accepted (key live on service). Funnel lines canonical JSON (OPEN with ts ISO string).", "ts": "2026-12-01T18:42Z"},
-  {"stage": "repo", "result": "github.com/gnaritas/donut-brothers created (public, no secrets; .gitignore excludes envelope/pitch-draft/send-envelope), main 2a231f3+ pushed.", "ts": "2026-12-01T10:5x"},
-  {"stage": "lane-db", "result": "deploy+service rows via sites_agency_state.py set (never direct sqlite), then export + verify.", "ts": "2026-12-01T10:5x"}
+  {
+   "stage": "qualification",
+   "result": "GBP card pid ChIJXeEAFQAt44cRuOTaA9jhReU website field EMPTY; brand SERP directories/press only; donutbrothers.com hugedomains sale lander (RDAP 200, namebrightdns, CDX broker captures since 2011); donutbros.com GoDaddy 114B for-sale lander; own domain donutbrothersdbq.com Squarespace NS + smtp.google.com MX serves 3006B 'Coming Soon' single-pager (no NAP/menu) = owner pre-launch placeholder -> no-site stands; re-confirmed at resume 12-01 (resume capture own-domain-comingsoon-resume.html, 0 'dubuque'/'donut brothers' tokens in body).",
+   "ts": "2026-12-01T06:5x-08:00 scan + 10:4x resume"
+  },
+  {
+   "stage": "owner-email",
+   "result": "contact@donutbrothersdbq.com self-published on shop's OWN FB Page intro block (name/address/phone/recommendations all agree with GBP+press); provenance https://www.facebook.com/profile.php?id=61596597748667 logged-out 2026-12-01. Registry dedup both sides: 0 rows.",
+   "ts": "2026-12-01"
+  },
+  {
+   "stage": "facts-grounding",
+   "result": "14 claims grounded in grounding.json (biztimes.biz 2026-12-01 press text + GBP + FB + OSM geo); check_facts.py PASS: 12 files scanned, grounded email + 1 published phone only, markup clean. Press article re-extracted at resume; copy carries only grounded facts (menu classes named in press, no prices; hours exact press line '6 a.m. to noon or until sold out, Wed-Sun').",
+   "ts": "2026-12-01T07:2x / resume"
+  },
+  {
+   "stage": "build",
+   "result": "9 template-v2 pages via build_pages.py (index/menu/classic-donuts/fritters-bismarks/the-story/contact/privacy/404/thanks + style.css/og.png 1200px/favicon/pixel/sitemap/robots); shop-identity-only copy; noindex every page.",
+   "ts": "run 433 07:1x-07:5x; generator amendment 09:01, regenerated 09:02"
+  },
+  {
+   "stage": "deploy",
+   "result": "Co-hosted in honeyspell-cafe shell project 5be9a2cb (account project cap); service 3d193454-22ac-42e6-9787-db8ca6cc6008; domain 59773e0e -> donut-brothers-demo.up.railway.app; final SUCCESS deployment d8860062 2026-12-01T17:02:01Z carries current disk state byte-for-byte.",
+   "ts": "2026-12-01T07:3x-09:02"
+  },
+  {
+   "stage": "resume-reverify",
+   "result": "live==local: curl+diff ALL pages+assets vs disk -> byte-identical (index/menu/story/privacy/contact/thanks/404/classic/fritters + style.css/sitemap/robots/favicon) against deployment d8860062; _verify.py PASS fail=[] warn=[] 9 pages; healthz 200; X-Robots-Tag noindex header on /; /open?t=donut-brothers-t1 -> 200 image/gif 43B.",
+   "cmd": "python3 /Users/rleon/sites/_verify.py public https://donut-brothers-demo.up.railway.app",
+   "ts": "2026-12-01T10:1x-10:3x"
+  },
+  {
+   "stage": "render-sweep",
+   "result": "render_sweep.py 9 routes x 1280/390 = 18 shots: RESULT PASS, overflow_px 0 everywhere, iframes 1 on map pages, console clean (404 route's own status line only). Vision sign-off: local vision router timed out (engines live) -> sanctioned OpenRouter fallback; gemini-2.5-flash retired (404) -> google/gemini-3.7-flash on both contact sheets: 9/9 desktop CLEAN + 9/9 mobile CLEAN, VERDICT: CLEAN x2 (shots/donut-brothers/06-resign/vision-results.json).",
+   "ts": "2026-12-01T10:1x-10:5x"
+  },
+  {
+   "stage": "form-relay",
+   "result": "POST /contact -> 303 Location /thanks; railway logs: CONTACT {\"ok\":1,\"mail_status\":\"queued\"} 18:42:51Z \u2014 Brevo v3 accepted (key live on service). Funnel lines canonical JSON (OPEN with ts ISO string).",
+   "ts": "2026-12-01T18:42Z"
+  },
+  {
+   "stage": "repo",
+   "result": "github.com/gnaritas/donut-brothers created (public, no secrets; .gitignore excludes envelope/pitch-draft/send-envelope), main 2a231f3+ pushed.",
+   "ts": "2026-12-01T10:5x"
+  },
+  {
+   "stage": "lane-db",
+   "result": "deploy+service rows via sites_agency_state.py set (never direct sqlite), then export + verify.",
+   "ts": "2026-12-01T10:5x"
+  },
+  {
+   "stage": "pitch-send",
+   "result": "v6 (coin 0) SENT 2026-12-01 11:15 PST (13:15 CST in-window): msg <179615251144.52813.3199087039121993306@onsmalltalk.com> -> contact@donutbrothersdbq.com; 106 core words / 2 utm links / 1 img; token donut-brothers-t1; guards green (own domain 200 Coming-Soon placeholder, demo branded, pixel 200 gif 43B, MX smtp.google.com); READBACK uid 8140 jarvis+websites pair. Post-send sqlite3-NameError crash at mirror leg -> manual closeout (events mirror registry line 12454 + pilot v6 brand_new 13d mature 2026-12-15) + script fixed in place.",
+   "ts": "2026-12-01T11:15-08:00"
+  }
  ],
- "ledger": "PITCHED +1 at send (registry recount is canonical; see send line in run.log)",
+ "ledger": "PITCHED 138 | PAID 0 | DELIVERED 0 | OPTOUT 2 | NO 93 (registry recount with this send)",
  "gates": "HOSTING OPEN / BILLING OPEN / OUTREACH OPEN (production release 2026-11-13); recipient window America/Chicago 07:00-17:00 via tz_gate (seeded this run)."
 }
