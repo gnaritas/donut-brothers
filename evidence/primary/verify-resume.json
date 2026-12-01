@@ -1,0 +1,285 @@
+{
+ "origin": "https://donut-brothers-demo.up.railway.app",
+ "pages": {
+  "/404": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [],
+   "weight_first_party_kb": 14.3
+  },
+  "/classic-donuts": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "BreadcrumbList",
+    "City",
+    "ListItem",
+    "ListItem",
+    "Service"
+   ],
+   "weight_first_party_kb": 18.3
+  },
+  "/contact": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "BreadcrumbList",
+    "ContactPage",
+    "ListItem",
+    "ListItem"
+   ],
+   "weight_first_party_kb": 17.0
+  },
+  "/fritters-bismarks": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "BreadcrumbList",
+    "City",
+    "ListItem",
+    "ListItem",
+    "Service"
+   ],
+   "weight_first_party_kb": 17.9
+  },
+  "/": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "Answer",
+    "Answer",
+    "Answer",
+    "Answer",
+    "Bakery",
+    "FAQPage",
+    "GeoCoordinates",
+    "OpeningHoursSpecification",
+    "PostalAddress",
+    "Question",
+    "Question",
+    "Question",
+    "Question",
+    "Store"
+   ],
+   "weight_first_party_kb": 21.4
+  },
+  "/menu": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "Menu",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuItem",
+    "MenuSection",
+    "MenuSection",
+    "MenuSection"
+   ],
+   "weight_first_party_kb": 20.8
+  },
+  "/privacy": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem",
+    "WebPage"
+   ],
+   "weight_first_party_kb": 15.8
+  },
+  "/thanks": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [],
+   "weight_first_party_kb": 14.3
+  },
+  "/the-story": {
+   "checks": {
+    "parse_clean": true,
+    "identity_clean": true,
+    "noindex_meta": true,
+    "title": true,
+    "meta_description": true,
+    "og_title": true,
+    "og_description": true,
+    "og_image": true,
+    "twitter_card": true,
+    "canonical": true,
+    "viewport": true,
+    "favicon": true,
+    "skip_link": true,
+    "single_local_stylesheet": true,
+    "no_third_party_js": true,
+    "jsonld_valid": true,
+    "cta_above_fold": true,
+    "img_alt": true
+   },
+   "ld_types": [
+    "AboutPage",
+    "BreadcrumbList",
+    "ListItem",
+    "ListItem"
+   ],
+   "weight_first_party_kb": 17.3
+  }
+ },
+ "site": {
+  "identical_nap_footer": true,
+  "sitemap_lists_all_core_pages": true,
+  "robots_with_sitemap": true,
+  "custom_404": true,
+  "pixel_gif": true,
+  "max_page_weight_kb": 21.4,
+  "page_count": 9,
+  "titles_unique": true,
+  "status": "PASS"
+ },
+ "fail": [],
+ "warn": []
+}

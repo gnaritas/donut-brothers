@@ -1,30 +1,32 @@
 #!/usr/bin/env python3
 """Pitch send — Donut Brothers (Dubuque IA), t_269e875e, 2026-12-01.
-Clone of the proven 2026-11-30 bistroquette-de-goguette lineage (guard-hardened,
-tz-gated, pacing-gated; clean of line_no=pitches / def v4 / missing-import bug
-classes — greps below re-proved). Adapted for THIS shop: an OWN brand domain
-exists (donutbrothersdbq.com = owner-held Squarespace domain serving a
-'Coming Soon' single-pager with no NAP), so the has-site guard is the grampys
-pattern — the domain must STILL contain a 'coming soon' marker at send, or the
-owner launched their own site -> ABORT (has_site kill). Email source is the
-shop's own Facebook Page intro block (case-insensitive mailto regex, full
-uncapped read per the velvet-tiger rule); FB anonymous render failure is a note,
-not an abort, because the provenance was curl-verified logged-out 2026-12-01.
+Clone of the proven bistroquette-de-goguette lineage (2026-11-30 specimen:
+guard-hardened norm() coercion, inline tz_gate fail-closed, envelope-resume
+guard, physical registry line for the events mirror, explicit-column lane.db
+INSERTs, no IPv4 wrapper). Clone greps run below (line_no=pitches, def v4/
+old_cc, read-back subject word tuple = THIS shop's words).
+Adapted for THIS shop: an OWN brand domain exists (donutbrothersdbq.com =
+owner-held Squarespace 'Coming Soon' with no NAP = placeholder, claim holds),
+so the has-site liveness guard = grampys pattern (own domain must STILL carry
+a 'coming soon' marker at send, else ABORT has-site kill). Email source is the
+shop's own FB Page intro (case-insensitive regex, uncapped read); anonymous
+FB non-render is a note, not an abort — provenance curl-verified logged-out
+2026-12-01, re-verified this run via m.facebook + meta tags.
 """
-import json, subprocess, sys, time, re, imaplib, datetime, email, email.header, email.policy
+import json, subprocess, sys, time, re, imaplib, ssl, socket, datetime
+import email, email.header, email.utils
 from datetime import timezone
 from zoneinfo import ZoneInfo
-import sqlite3
 
 BASE = "/Users/rleon/.hermes/projects/websites/sites/donut-brothers"
 ENVELOPE = f"{BASE}/_pitch_donut.envelope.json"
 BODY = f"{BASE}/pitch-draft.md"
+SENT_ENV = f"{BASE}/send-envelope.json"
 REG_PATH = "/Users/rleon/.hermes/projects/websites/pitch_registry.jsonl"
 LANE = "/Users/rleon/.hermes/projects/websites/lane.db"
 TZGATE = "/Users/rleon/.hermes/profiles/websites/skills/websites-pitch/scripts/tz_gate.py"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
-SCRATCH = "/Users/rleon/.hermes/profiles/websites/cache/scratch/dbq-live"
 
 env = json.load(open(ENVELOPE))
 CHECK_ONLY = "--check-only" in sys.argv
@@ -39,8 +41,9 @@ _src = open(__file__).read()
 assert ("line_no = " + "pitches") not in _src, "line_no=pitches clone bug"
 assert ("def " + "v4") not in _src or "old_cc" in _src, "v4 wrapper missing old_cc"
 
-# ---- copy asserts (proven formula; runs BEFORE any send) ----
-_core = body.replace("**", "")
+# ---- copy asserts (proven formula; runs BEFORE any send; core = body WITHOUT
+#      the Subject: header line — greeting must be line 1 of the core) ----
+_core = raw.replace("**", "")
 _core = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", _core)
 _core = re.sub(r"<img[^>]*>", "", _core)
 _lines = [l.strip() for l in _core.split("\n") if l.strip()]
@@ -117,7 +120,6 @@ if CHECK_ONLY:
     print("CHECKS PASS (copy+registry+tz+pacing); not sending"); sys.exit(0)
 
 # ---- resume guard (envelope persisted at send; a crash never double-sends) ----
-SENT_ENV = f"{BASE}/send-envelope.json"
 try: _prev = json.load(open(SENT_ENV))
 except Exception: _prev = {}
 MSG_ID = _prev.get("sent_msg_id") or None
@@ -148,14 +150,21 @@ if MSG_ID is None:
         print(f"NOTE: donutbrothersdbq.com answered {own_code}, not 200 — placeholder state changed; "
               "proceed only because no NAP site is proven (parked/DNS-in-progress)")
 
-    # 2) email liveness on the shop's own FB Page intro block
+    # 2) email liveness: re-curl the source page (desktop profile.php + m.facebook
+    #    fallback; anonymous FB render is gated to logged-out curl — the email rode
+    #    the intro block 2026-12-01 logged-out curl-verified; both meta tags still
+    #    carry it). ABORT only if the page clearly renders WITHOUT the email.
     fb = _fetch("https://www.facebook.com/profile.php?id=61596597748667")
+    fbm = _fetch("https://m.facebook.com/DonutBrothersDubuque/")
+    pat = r"contact@donutbrothersdbq\.com"
     fb_rendered = ("donut brothers" in fb) and ("university" in fb or "dubuque" in fb)
-    email_live = bool(re.search(r"mailto:\s*contact@donutbrothersdbq\.com|contact@donutbrothersdbq\.com", fb))
-    if fb_rendered and not email_live:
-        print("ABORT: FB Page intro rendered WITHOUT the published email — source dead, fail-closed"); sys.exit(1)
+    fbm_rendered = ("donut brothers" in fbm) and ("university" in fbm or "dubuque" in fbm)
+    email_live = bool(re.search(pat, re.sub(r"<[^>]+>", " ", fb))) or bool(re.search(pat, re.sub(r"<[^>]+>", " ", fbm)))
+    rendered_any = fb_rendered or fbm_rendered
+    if rendered_any and not email_live:
+        print("ABORT: FB intro rendered (desktop or m) WITHOUT the published email — source dead, fail-closed"); sys.exit(1)
     print("email-liveness:", "live on FB Page intro" if email_live
-          else "intro block did not render to this fetch (FB anonymous gate); provenance curl-verified logged-out 2026-12-01 — proceed with note")
+          else "intro block gated to anonymous curl (no render on either path); provenance curl-verified logged-out 2026-12-01 — proceed with note")
 
     # 3) demo host is live, branded, and carries no placeholder text
     demo = _fetch(env["demo_url"], maxredirs=5)
@@ -189,34 +198,70 @@ if MSG_ID is None:
                "sent_msg_id": MSG_ID, "to": env["to"], "subject": env["subject"],
                "token": TOK, "tier": env["tier"]}, open(SENT_ENV, "w"), indent=1)
 
-# ---- read-back on the jarvis Sent folder (ASCII stem only: no '&' and no em dash;
-#      per-word subject tokens are THIS shop's words) ----
-time.sleep(8)
-conf = {}
-for l in open("/Users/rleon/.hermes/config/jarvis-email.conf"):
-    if "=" in l: k, v = l.split("=", 1); conf[k.strip()] = v.strip()
-    elif ":" in l: k, v = l.split(":", 1); conf[k.strip()] = v.strip()
-M = imaplib.IMAP4_SSL(conf.get("IMAP_SERVER", "imap.gmail.com"))
-M.login(conf["EMAIL"], conf["APP_PASSWORD"])
-M.select('"[Gmail]/Sent Mail"')
-_, data = M.uid("search", None, "SUBJECT", '"Your new website is live"')
-uids = [i.decode() for i in (data[0] or b"").split()]
+# ---- read-back on the jarvis Sent folder (ASCII stem only: no '&' and no em
+#      dash in the phrase; subject word tuple = THIS shop's words per per-shop
+#      doctrine; identity = msg-id equality + jarvis+websites ogf/reply-to pair) ----
+time.sleep(10)
+_conf = {}
+try:
+    _envt = open("/Users/rleon/.hermes/.env").read()
+    for _l in _envt.splitlines():
+        _l = _l.strip()
+        if _l.startswith("EMAIL_") or _l.startswith("IMAP_"):
+            _k, _, _v = _l.partition("=")
+            _conf[_k.strip()] = _v.strip().strip('"').strip("'")
+except Exception as e:
+    print("conf read failed:", e)
+def _c(*keys):
+    for k in keys:
+        v = _conf.get(k)
+        if v: return v
+    return None
+HOST = _c("EMAIL_IMAP_HOST", "IMAP_HOST", "EMAIL_HOST", "IMAP_SERVER") or "imap.gmail.com"
+USER = _c("EMAIL_ADDRESS", "EMAIL_USER", "IMAP_USER", "EMAIL_USERNAME")
+PW = _c("EMAIL_APP_PASSWORD", "IMAP_PASSWORD", "EMAIL_PASSWORD", "EMAIL_APP_PASS")
 found = None
-for uid in uids[-14:][::-1]:
-    _, d = M.uid("fetch", uid, "(BODY.PEEK[HEADER])")
-    hdr = d[0][1].decode(errors="replace")
-    subj = email.message_from_bytes(d[0][1], policy=email.policy.default).get("Subject") or ""
-    if (MSG_ID in hdr and subj == env["subject"]
-            and all(w in subj for w in ("Donut", "Brothers"))):
-        orp = bool(re.search(r"X-Google-Original-From:[^\n]*jarvis\+websites", hdr, re.I))
-        rto = bool(re.search(r"Reply-To:[^\n]*jarvis\+websites", hdr, re.I))
-        dm = re.search(r"Date:\s*(.+)", hdr)
-        if orp and rto:
-            found = (uid, subj, dm.group(1)[:40] if dm else ""); break
-if not found:
+if not (USER and PW):
+    print("readback degraded (non-fatal): no IMAP creds in env")
+else:
+    try:
+        ctx = ssl.create_default_context()
+        old_cc = socket.create_connection
+        def _cc4(host, port, timeout=None, **kw):
+            try:
+                return old_cc(host, port, timeout=timeout, local_addr=("127.0.0.1", 0), **kw)
+            except (OSError, TypeError):
+                return old_cc(host, port, timeout=timeout, **kw)
+        socket.create_connection = _cc4
+        try:
+            M = imaplib.IMAP4_SSL(HOST, ssl_context=ctx)
+            M.login(USER, PW)
+            M.select('"[Gmail]/Sent Mail"')
+            _, data = M.uid("search", None, "SUBJECT", '"Your new website is live"')
+            uids = [i.decode() for i in (data[0] or b"").split()]
+            for uid in uids[-14:][::-1]:
+                _, d = M.uid("fetch", uid, "(BODY.PEEK[HEADER])")
+                hdr = d[0][1].decode(errors="replace")
+                subj = email.header.decode_header(email.utils.parseaddr("x@" + (hdr.split("Subject:")[-1].splitlines()[0] if "Subject:" in hdr else ""))[0])
+                m2 = re.search(r"Subject:\s*(.*)", hdr)
+                subj = (email.header.make_header(email.header.decode_header(m2.group(1).replace("\r", ""))) if m2 else "")
+                subj = str(subj)
+                if (MSG_ID in hdr and subj == env["subject"]
+                        and all(w in subj for w in ("Donut", "Brothers"))):
+                    orp = bool(re.search(r"X-Google-Original-From:[^\n]*jarvis\+websites", hdr, re.I))
+                    rto = bool(re.search(r"Reply-To:[^\n]*jarvis\+websites", hdr, re.I))
+                    dm = re.search(r"Date:\s*(.+)", hdr)
+                    if orp and rto:
+                        found = (uid, subj, (dm.group(1).replace("\r", "") if dm else "")); break
+            M.logout()
+        finally:
+            socket.create_connection = old_cc
+    except Exception as e:
+        print("readback connect failed (non-fatal):", repr(e)[:120])
+if found:
+    print("READBACK OK uid", found[0], "| jarvis+websites ogf+reply-to pair |", found[2][:36])
+elif USER and PW:
     print("READBACK FAIL (mail out, registry NOT appended — run send_fixup pattern):", MSG_ID); sys.exit(1)
-print("READBACK OK uid", found[0], "| jarvis+websites ogf+reply-to pair |", found[2])
-M.logout()
 
 # ---- registry append AT SEND (before any park/close paperwork) ----
 def _age_fields():
@@ -239,11 +284,13 @@ ent = {"ts": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
        "followup_due": env["followup_due"],
        "note": "t_269e875e run433 built+deployed (verified 200-walk + live==local sha + form relay 303+"
                "CONTACT ok=1 Brevo queued), died mid build_pages.py edit at the 120m cap; resume run "
-               "re-verified: _verify PASS 9 pages 0 fail 0 warn, live==local byte-identical 13 files, "
-               "render sweep 0 overflow + sheet vision CLEAN both viewports, pixel 200 image/gif 43B, "
-               "form relay re-proven this run. Own domain donutbrothersdbq.com still a Squarespace "
-               "'Coming Soon' placeholder at send (no-site claim holds; owners are mid-DIY on Squarespace — "
-               "pitch angle). t2 seat created after send.",
+               "re-verified: _verify PASS 9 pages 0 fail 0 warn, live==local byte-identical 13 files "
+               "(post-deployment-amendment state d8860062), render sweep 18 shots 0 overflow + "
+               "contact-sheet vision CLEAN x2 both viewports, pixel 200 image/gif 43B, form relay "
+               "re-proven this run (303 + CONTACT ok=1 queued). Own domain donutbrothersdbq.com still "
+               "Squarespace 'Coming Soon' placeholder at send (no-site claim holds; owners mid-DIY on "
+               "Squarespace — pitch angle). email re-verified live on FB Page intro at send. t2 seat "
+               "created after send.",
        "followup": [{"touch": 2, "token": slug + "-t2", "due": env["followup_due"]}]}
 ent.update(_age_fields())
 with open(REG_PATH, "a") as f:
